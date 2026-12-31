@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="200" viewBox="0 0 500 200">
+<style>.h{font:600 18px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#2a9d8f} .t{font:14px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#c9d1d9}
+.m{fill:#8b949e} .n{font:600 14px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#c9d1d9}</style>
+<rect width="500" height="200" rx="8" fill="#0d1117" stroke="#30363d"/>
+<text x="30" y="40" class="h">Sultan's GitHub</text>
+<circle cx="36" cy="68" r="4" fill="#2a9d8f"/><text x="48" y="73" class="t">Commits (last 12 months)</text><text x="470" y="73" class="n" text-anchor="end">0</text>
+<circle cx="36" cy="96" r="4" fill="#2a9d8f"/><text x="48" y="101" class="t">Public repos</text><text x="470" y="101" class="n" text-anchor="end">0</text>
+<text x="30" y="138" class="h" style="font-size:15px">Most used languages</text>
+<clipPath id="c"><rect x="30" y="150" width="440" height="10" rx="5"/></clipPath>
+<g clip-path="url(#c)"><rect x="30" y="150" width="440" height="10" fill="#30363d"/></g>
+
+</svg>
