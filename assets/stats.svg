@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="200" viewBox="0 0 500 200">
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="248" viewBox="0 0 500 248">
 <style>.h{font:600 18px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#2a9d8f} .t{font:14px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#c9d1d9}
 .m{fill:#8b949e} .n{font:600 14px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#c9d1d9}</style>
-<rect width="500" height="200" rx="8" fill="#0d1117" stroke="#30363d"/>
+<rect width="500" height="248" rx="8" fill="#0d1117" stroke="#30363d"/>
 <text x="30" y="40" class="h">Sultan's GitHub</text>
-<circle cx="36" cy="68" r="4" fill="#2a9d8f"/><text x="48" y="73" class="t">Commits (last 12 months)</text><text x="470" y="73" class="n" text-anchor="end">0</text>
-<circle cx="36" cy="96" r="4" fill="#2a9d8f"/><text x="48" y="101" class="t">Public repos</text><text x="470" y="101" class="n" text-anchor="end">0</text>
+<circle cx="36" cy="68" r="4" fill="#2a9d8f"/><text x="48" y="73" class="t">Commits (last 12 months)</text><text x="470" y="73" class="n" text-anchor="end">2</text>
+<circle cx="36" cy="96" r="4" fill="#2a9d8f"/><text x="48" y="101" class="t">Public repos</text><text x="470" y="101" class="n" text-anchor="end">11</text>
 <text x="30" y="138" class="h" style="font-size:15px">Most used languages</text>
 <clipPath id="c"><rect x="30" y="150" width="440" height="10" rx="5"/></clipPath>
-<g clip-path="url(#c)"><rect x="30" y="150" width="440" height="10" fill="#30363d"/></g>
-
+<g clip-path="url(#c)"><rect x="30" y="150" width="440" height="10" fill="#30363d"/><rect x="30.0" y="150" width="436.3" height="10" fill="#DA5B0B"/><rect x="466.3" y="150" width="3.5" height="10" fill="#3572A5"/><rect x="469.8" y="150" width="2.0" height="10" fill="#e34c26"/><rect x="470.0" y="150" width="2.0" height="10" fill="#663399"/></g>
+<circle cx="35" cy="186" r="5" fill="#DA5B0B"/><text x="46" y="190" class="t">Jupyter Notebook <tspan class="m">99.2%</tspan></text><circle cx="265" cy="186" r="5" fill="#3572A5"/><text x="276" y="190" class="t">Python <tspan class="m">0.8%</tspan></text><circle cx="35" cy="210" r="5" fill="#e34c26"/><text x="46" y="214" class="t">HTML <tspan class="m">0.0%</tspan></text><circle cx="265" cy="210" r="5" fill="#663399"/><text x="276" y="214" class="t">CSS <tspan class="m">0.0%</tspan></text>
 </svg>
