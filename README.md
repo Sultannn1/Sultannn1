@@ -18,7 +18,7 @@
 
 ### 👋 Hey, I'm Sultan
 
-I'm a data person based in **Jakarta**. I build pipelines, dashboards and small AI systems that take boring, repetitive work off people's plates. Most of my time goes into **banking compliance**: regulators publish rules every day, and somebody has to find them, read them and act on them. I write the code that does the finding and the first pass of the reading. Outside work I build data engineering projects on public data, each one answering one business question.
+I'm a data person based in **Jakarta**. I build pipelines, dashboards and small AI systems that take boring, repetitive work off people's plates. Most of my time goes into **banking compliance**: regulators publish rules every day, and somebody has to find them, read them and act on them. I write the code that does the finding and the first pass of the reading. Outside work I build data and AI projects on public or synthetic data, each one answering one business question.
 
 ```sql
 -- whoami.sql
@@ -31,6 +31,7 @@ SELECT
   'B.Sc. Data Science, Telkom University (2026)'  AS alma_mater,
   'Jakarta'                                       AS based_in,
   ['data pipelines', 'compliance automation',
+   'machine learning', 'cloud pipelines',
    'RAG and AI agents', 'dashboards']             AS works_on,
   ['Python', 'SQL', 'dbt', 'Docker', 'Flask']     AS daily_tools,
   'Bahasa Indonesia · English'                    AS speaks
@@ -42,9 +43,9 @@ LIMIT 1;
 ### 🔭 Right now
 
 - 🏦 **Compliance Digital Innovation @ CIMB Niaga.** I build the internal tools the Compliance team uses every day, from business requirements to deployment.
-- 📄 **Smart Compliance Document** went live in production in December 2026. It's a Flask app on Windows Server and IIS with Active Directory login over LDAP, built and deployed by me. The Head of Compliance presented it to the President Director as a cost-efficiency initiative.
+- 📄 **Smart Compliance Document** went live in production in December 2026. I built and deployed it myself: a Flask app on Windows Server and IIS, with Active Directory login over LDAP. The Head of Compliance presented it to the President Director as a cost-efficiency initiative.
 - 📡 **Regulation Radar**: crawlers I built for BI, OJK, LPS and ASPI that send new regulations, with the files, to business units every day.
-- 🧰 **Data engineering portfolio**: nine projects on public and synthetic data, listed below.
+- 🧰 **Portfolio**: projects in data engineering, data science, cloud, LLM systems and security, grouped by field below.
 - 🔎 Open to **Data Engineer, Data Analyst, AI Engineer and RPA** roles in any industry.
 
 ### ⭐ Featured project: IT Incident SLA Early Warning
@@ -55,7 +56,7 @@ I turned 141,712 real ServiceNow status changes (UCI) into one row per ticket, f
 
 - 🎯 **Flags 17.9% of tickets and catches 38.8% of the ones that later breach.** 47 of 100 flagged tickets breach SLA, against an average of 22. AUC 0.76 on months the model never saw.
 - 🔁 **Every handoff costs SLA.** In May 2016, tickets that were never reassigned met SLA 90.1% of the time. Tickets reassigned five or more times met it 20.2% of the time.
-- ⏳ **Breached tickets wait, they don't work.** They spent 146.8 hours on average waiting for user info, against 2.1 hours for tickets that met SLA.
+- ⏳ **Breached tickets mostly sit and wait.** They spent 146.8 hours on average waiting for user info. Tickets that met SLA spent 2.1 hours.
 - 🧪 **Every number is tested.** 19 dbt tests, 18 pytest tests including API contract tests, 10 frontend tests, and a Docker Compose smoke test in CI.
 
 ```mermaid
@@ -68,22 +69,78 @@ flowchart LR
 
 `Python` · `DuckDB` · `dbt` · `Flask` · `React` · `TypeScript` · `Tailwind` · `Docker Compose` · `GitHub Actions`
 
-### 🧱 Portfolio projects
+### 🧱 Projects by field
+
+| Field | What I work on | Start with |
+|---|---|---|
+| [**Data engineering**](#data-engineering) | Streaming, batch pipelines, data quality, access and risk data | Real-time fraud detection |
+| [**Data science**](#data-science) | Risk scoring, NLP, classification, forecasting, reinforcement learning | IT incident SLA early warning |
+| [**Cloud**](#cloud) | Azure, Databricks, Google Cloud, infrastructure as code | BPS indicators on Azure |
+| [**LLM and AI agents**](#llm-and-ai-agents) | Multi-agent systems, RAG, tool calling, human approval | Data Engineer Agents |
+| [**AI infrastructure**](#ai-infrastructure) | Retrieval, evaluation in CI, model switching, guardrails, MCP | Tanya Regulasi |
+| [**Security and systems**](#security-and-systems) | Data masking, security posture scanning, Rust, WebAssembly | Tirai |
 
 Repos are being published one by one. If a project has no link yet, ask me for a walkthrough.
 
+#### Data engineering
 
 | Project | What it does | Stack |
 |---|---|---|
 | [**Fraud detection, real time**](https://github.com/Sultannn1/realtime-fraud-detection) | Scores card transactions as they stream in and blocks accounts mid-attack. Held back **82.5%** of fraud value with **0** legitimate customers blocked, p95 latency 129 ms through Kafka. | Kafka · Python · Postgres · Power BI |
-| **IT incident SLA early warning** | Risk score at ticket open on real ServiceNow data, with a dashboard for the service desk lead. Catches 38.8% of future breaches by watching 17.9% of tickets. | DuckDB · dbt · Flask · React · Docker |
 | **ECL and SLIK data quality** | Cleans credit data before the PSAK 109 provision is calculated and the SLIK report is filed. Found ECL understated by **5.0%** a month when stages are used as is. | DuckDB · dbt · Flask |
-| **AP invoice agent** | AI agent that reads supplier invoices, runs a 3-way match against PO and goods receipt, and handles exceptions by email. **0 of 56** risky invoices reached payment approval. | Python · Postgres · LLM tools · Streamlit |
-| **Tanya Regulasi** | RAG question answering over POJK, PBI and SEOJK documents. Every answer cites the document and page it came from. | React · Node.js · FastAPI · Docker |
 | **Vulnerability risk and patch SLA** | Matches IT assets with NVD, CISA KEV and EPSS every day, scores each finding, and emails each unit its overdue patches. | Airflow · dbt · Postgres · Metabase |
 | **User access review** | Matches HR data with accounts in three applications and runs five access rules. Caught **66 of 66** injected violations, 0 findings on clean data. | Python · Postgres · YAML rules · Excel |
-| **Retail sales lakehouse** | Medallion pipeline on 100k Olist orders. Late orders are 6.8% of deliveries but **32.5%** of 1 and 2 star reviews. | PySpark · Delta · Databricks · Power BI |
-| **BPS indicators on Azure** | Monthly province indicators from the BPS API into a star schema, with all infrastructure in one Bicep template. | Data Factory · ADLS Gen2 · Azure SQL · Bicep |
+
+#### Data science
+
+| Project | What it does | Stack |
+|---|---|---|
+| **IT incident SLA early warning** | Risk score at ticket open on real ServiceNow data. Catches **38.8%** of future breaches by watching 17.9% of tickets, AUC 0.76 on unseen months. | SQL · dbt · DuckDB · React |
+| **Language anxiety detection** (thesis) | ALBERT-GRU ensemble on EFL essays, evaluated with 5×10 repeated stratified k-fold. Macro-F1 0.582. | ALBERT · GRU |
+| [**Stress detection from social media**](https://github.com/Sultannn1/CapstoneProject-StressDetection) | Fine-tunes BERT to separate stressed from non-stressed Reddit and Twitter posts. | PyTorch · Transformers · NLTK |
+| [**Dynamic pricing**](https://github.com/Sultannn1/DynamicPricing-ReinforcementLearningAndClustering) | Groups products with hierarchical clustering, then trains an actor-critic agent to set prices. | PyTorch · SciPy |
+| [**Customer churn**](https://github.com/Sultannn1/CustomerChurn-AdaBoost) | AdaBoost churn classifier tuned with cross-validation, 81% test accuracy. | scikit-learn |
+| [**Customer segmentation**](https://github.com/Sultannn1/CustomerSegmentation-RandomForest) | K-means segments on age, gender and income, with a random forest that assigns new customers to them. | scikit-learn |
+| [**Campaign efficiency**](https://github.com/Sultannn1/KlasifikasiEfisiensiKampanye-LogisticRegressionAndRandomForest.) | Classifies marketing campaigns by return on investment and shows which features matter most. | scikit-learn |
+| [**Credit default risk**](https://github.com/Sultannn1/HCI-Intern-Based-Project) | Home Credit virtual internship: default classification with class imbalance handling. | PyCaret · imbalanced-learn |
+| **Seattle weather forecasting** ([1](https://github.com/Sultannn1/AnalisisDeretWaktu), [2](https://github.com/Sultannn1/AnalisisDeretWaktu2)) | ARIMA modelling on daily weather from 1948 to 2017, from stationarity tests to residual checks. | statsmodels |
+
+#### Cloud
+
+| Project | What it does | Platform |
+|---|---|---|
+| **BPS indicators on Azure** | Monthly province indicators from the BPS API into a star schema, with all infrastructure in one Bicep template and a monthly budget alert. | Data Factory · ADLS Gen2 · Azure SQL · Bicep |
+| **Retail sales lakehouse** | Medallion pipeline on 100k Olist orders. Late orders are 6.8% of deliveries but **32.5%** of 1 and 2 star reviews. | Databricks · Delta · PySpark · Power BI |
+| **Cloud Run delivery for Tanya Regulasi** | GitHub Actions workflow that tests, evaluates retrieval, builds three images and deploys them. | Google Cloud Run · Artifact Registry |
+
+#### LLM and AI agents
+
+| Project | What it does | Stack |
+|---|---|---|
+| **Data Engineer Agents** | Five agents turn a messy CSV into a tested dbt model, repair failing tests, then wait for a person to approve publishing. Matched the answer key on two synthetic datasets with different schemas. | FastAPI · DuckDB · dbt · React · MCP |
+| **AP invoice agent** | Reads supplier invoices, runs a 3-way match against PO and goods receipt, and handles exceptions by email. **0 of 56** risky invoices reached payment approval. | Python · Postgres · LLM tools · Streamlit |
+| **Tanya Regulasi** | RAG question answering over POJK, PBI and SEOJK documents. Every answer cites the document and page it came from. | React · Node.js · FastAPI · Docker |
+| **Dasbor Chat** | Upload a CSV, get a dashboard, then change the charts by chatting in Indonesian. The LLM picks from 8 tools and code does the math. | React · FastAPI · DuckDB |
+
+#### AI infrastructure
+
+An LLM needs plumbing around it before anyone can trust the output. These are the parts I've built.
+
+| Building block | How I built it | Used in |
+|---|---|---|
+| **Hybrid retrieval** | FAISS and BM25 merged with Reciprocal Rank Fusion, plus optional cross-encoder reranking | Tanya Regulasi |
+| **Evaluation in CI** | The build fails when retrieval hit@k drops below the threshold | Tanya Regulasi |
+| **Model switching** | Groq, Gemini or a local Ollama model chosen by environment variable, with a rule-based fallback | Dasbor Chat |
+| **Gateway** | JWT login, rate limiting and an internal token in front of the AI service | Tanya Regulasi |
+| **Guardrails** | The model fills a typed plan and never writes raw SQL. Prompt injection in the data is flagged, and personal data blocks publishing. | Data Engineer Agents |
+| **MCP server** | Other agents can run the pipeline as a tool, without the right to approve it | Data Engineer Agents |
+
+#### Security and systems
+
+| Project | What it does | Stack |
+|---|---|---|
+| **Tirai** | Masks Indonesian personal data in CSV files, logs and text, in the browser or on the command line. On its first run over 60 handwritten chat messages it covered **77.6%** of personal data, against 63.3% for common regex patterns. | Rust · Blood · WebAssembly · React |
+| **Benteng** | Read-only security posture scanner for sites you own: TLS, headers, cookies, CORS, exposed files and known CVEs, each with a fix. | Rust · axum · React |
 
 ### 🛠️ At work
 
@@ -125,33 +182,51 @@ Most of this lives in private company repos, so ask me about it anytime.
 ### 🧰 Toolbox
 
 **Data engineering**<br/>
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-<img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white"/>
-<img src="https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white"/>
-<img src="https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black"/>
-<img src="https://img.shields.io/badge/Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white"/>
-<img src="https://img.shields.io/badge/Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white"/>
-<img src="https://img.shields.io/badge/Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white"/>
-<img src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white"/>
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
-<img src="https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white"/>
+<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img alt="SQL" src="https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white"/>
+<img alt="dbt" src="https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white"/>
+<img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black"/>
+<img alt="Airflow" src="https://img.shields.io/badge/Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white"/>
+<img alt="Kafka" src="https://img.shields.io/badge/Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white"/>
+<img alt="Spark" src="https://img.shields.io/badge/Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white"/>
 
-**AI and apps**<br/>
-<img src="https://img.shields.io/badge/RAG%20%26%20LLM%20agents-14374a?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
-<img src="https://img.shields.io/badge/Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black"/>
-<img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white"/>
-<img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
-<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
-<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
+**Data science**<br/>
+<img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
+<img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white"/>
+<img alt="Transformers" src="https://img.shields.io/badge/Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black"/>
+<img alt="pandas" src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
+<img alt="statsmodels" src="https://img.shields.io/badge/statsmodels-14374a?style=for-the-badge"/>
+
+**Cloud and delivery**<br/>
+<img alt="Azure" src="https://img.shields.io/badge/Azure-0078D4?style=for-the-badge"/>
+<img alt="Databricks" src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white"/>
+<img alt="Google Cloud" src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white"/>
+<img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
+<img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white"/>
+
+**LLM and AI infrastructure**<br/>
+<img alt="RAG" src="https://img.shields.io/badge/RAG-14374a?style=for-the-badge"/>
+<img alt="LLM agents" src="https://img.shields.io/badge/LLM%20agents-14374a?style=for-the-badge"/>
+<img alt="MCP" src="https://img.shields.io/badge/MCP-14374a?style=for-the-badge"/>
+<img alt="FAISS" src="https://img.shields.io/badge/FAISS-0467DF?style=for-the-badge"/>
+<img alt="Ollama" src="https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white"/>
+<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
+
+**Apps and systems**<br/>
+<img alt="React" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
+<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
+<img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
+<img alt="Flask" src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white"/>
+<img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
+<img alt="Rust" src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white"/>
+<img alt="WebAssembly" src="https://img.shields.io/badge/WebAssembly-654FF0?style=for-the-badge&logo=webassembly&logoColor=white"/>
 
 **BI and automation**<br/>
-<img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black"/>
-<img src="https://img.shields.io/badge/Metabase-509EE3?style=for-the-badge&logo=metabase&logoColor=white"/>
-<img src="https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white"/>
-<img src="https://img.shields.io/badge/SharePoint%20API-0078D4?style=for-the-badge&logo=microsoftsharepoint&logoColor=white"/>
-<img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white"/>
+<img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge"/>
+<img alt="Metabase" src="https://img.shields.io/badge/Metabase-509EE3?style=for-the-badge&logo=metabase&logoColor=white"/>
+<img alt="Excel" src="https://img.shields.io/badge/Excel-217346?style=for-the-badge"/>
+<img alt="SharePoint API" src="https://img.shields.io/badge/SharePoint%20API-0078D4?style=for-the-badge"/>
+<img alt="Figma" src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white"/>
 
 ### 📈 On GitHub
 
