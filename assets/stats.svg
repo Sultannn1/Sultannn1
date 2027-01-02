@@ -3,7 +3,7 @@
 .m{fill:#8b949e} .n{font:600 14px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#c9d1d9}</style>
 <rect width="500" height="224" rx="8" fill="#0d1117" stroke="#30363d"/>
 <text x="30" y="40" class="h">Sultan's GitHub</text>
-<circle cx="36" cy="68" r="4" fill="#2a9d8f"/><text x="48" y="73" class="t">Commits (last 12 months)</text><text x="470" y="73" class="n" text-anchor="end">2</text>
+<circle cx="36" cy="68" r="4" fill="#2a9d8f"/><text x="48" y="73" class="t">Commits (last 12 months)</text><text x="470" y="73" class="n" text-anchor="end">4</text>
 <circle cx="36" cy="96" r="4" fill="#2a9d8f"/><text x="48" y="101" class="t">Public repos</text><text x="470" y="101" class="n" text-anchor="end">11</text>
 <text x="30" y="138" class="h" style="font-size:15px">Most used languages</text>
 <clipPath id="c"><rect x="30" y="150" width="440" height="10" rx="5"/></clipPath>
